@@ -176,6 +176,17 @@ def vnd_increment(old_version, new_version, api_versions):
         with open(tmpl, 'w') as tmpl_stream:
             tmpl_stream.writelines(tmpl_lines)
     
+    # Replace the versions in the Makefile
+    makefile_file = f"{solution}/Makefile"
+    makefile_lines = []
+    with open(makefile_file) as makefile_stream:
+        makefile_lines = makefile_stream.readlines()
+    makefile_lines[0] = \
+        makefile_lines[0].replace(f'MODAPI = {version.old_api_package}',
+                                  f'MODAPI = {version.new_api_package}')
+    with open(makefile_file, 'w') as makefile_stream:
+        makefile_stream.writelines(makefile_lines)
+    
     # Add a Debian changelog entry
     debian_changes_file = f"{solution}/debian/changelog"
     debian_changes_time = time.strftime("%a, %d %b %Y %H:%M:%S") + ' ' + \
