@@ -12,13 +12,13 @@ jobs:
       - name: Download original source
         id: dl
         env:
-          ORIG_VERSION: "4.1.29.65-0.2.1.4-1"
+          ORIG_VERSION: "4.1.30.0-0.2.2.0-1"
         run: |
           UPSTREAM_VERSION=$(echo "$ORIG_VERSION" | sed -E 's/-[^-]+$//')
-          ORIG_NAME="nitrocid-29_${UPSTREAM_VERSION}.orig.tar.xz"
+          ORIG_NAME="nitrocid-30_${UPSTREAM_VERSION}.orig.tar.xz"
           mkdir -p dist
           wget --output-document="dist/${ORIG_NAME}" \
-            "https://launchpad.net/~eofla/+archive/ubuntu/nitrocid/+sourcefiles/nitrocid-29/${ORIG_VERSION}/${ORIG_NAME}"
+            "https://launchpad.net/~eofla/+archive/ubuntu/nitrocid/+sourcefiles/nitrocid-30/${ORIG_VERSION}/${ORIG_NAME}"
           echo "orig-name=${ORIG_NAME}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
@@ -82,5 +82,5 @@ jobs:
 
       - name: Push to Launchpad
         run: |
-          cat ../nitrocid-29_*_source.changes
-          dput -d apt-ppa ../nitrocid-29_*_source.changes
+          cat ../nitrocid-30_*_source.changes
+          dput -d apt-ppa ../nitrocid-30_*_source.changes

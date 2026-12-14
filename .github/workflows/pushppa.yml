@@ -34,7 +34,7 @@ jobs:
         id: pack
         run: |
           UPSTREAM_VERSION=$(dpkg-parsechangelog -S Version | sed -E 's/-[^-]+$//')
-          ORIG_NAME="nitrocid-29_${UPSTREAM_VERSION}.orig.tar"
+          ORIG_NAME="nitrocid-30_${UPSTREAM_VERSION}.orig.tar"
           mkdir -p dist
           mv debian ..
           mv .github ..
@@ -137,5 +137,5 @@ jobs:
 
       - name: Push to Launchpad
         run: |
-          cat ../nitrocid-29_*_source.changes
-          dput -d apt-ppa ../nitrocid-29_*_source.changes
+          cat ../nitrocid-30_*_source.changes
+          dput -d apt-ppa ../nitrocid-30_*_source.changes
