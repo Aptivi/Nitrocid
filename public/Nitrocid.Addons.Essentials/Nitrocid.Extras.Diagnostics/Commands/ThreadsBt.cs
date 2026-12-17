@@ -24,6 +24,7 @@ using Nitrocid.Base.Kernel.Threading;
 using Nitrocid.Base.Kernel.Threading.Watchdog;
 using Nitrocid.Base.Languages;
 using SpecProbe.Software.Platform;
+using Terminaux.Base;
 using Terminaux.Shell.Commands;
 using Terminaux.Shell.Shells;
 using Terminaux.Themes.Colors;
@@ -64,33 +65,12 @@ namespace Nitrocid.Extras.Diagnostics.Commands
                 string threadAddress = trace.Key;
                 string[] threadTrace = trace.Value;
                 TextWriterColor.Write(LanguageTools.GetLocalized("NKS_DIAG_TRACEINFO") + "\n", true, ThemeColorType.ListTitle, threadAddress);
-                ListWriterColor.WriteList(threadTrace);
+                if (ConsoleWrapper.IsDumb)
+                    ListWriterColor.WriteListPlain(threadTrace);
+                else
+                    ListWriterColor.WriteList(threadTrace);
             }
             return 0;
         }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            // Check to see if we're running on Windows 8.1 or later
-            if (PlatformHelper.IsOnWindows() && !OperatingSystem.IsWindowsVersionAtLeast(6, 3))
-            {
-                TextWriterColor.Write(LanguageTools.GetLocalized("NKS_DIAG_W8LOWER"), true, ThemeColorType.Error);
-                return KernelExceptionTools.GetErrorCode(KernelExceptionType.Debug);
-            }
-
-            // Print the list in a dumb-friendly way
-            Dictionary<string, string[]> result = ThreadManager.GetThreadBacktraces();
-            foreach (var trace in result)
-            {
-                string threadAddress = trace.Key;
-                string[] threadTrace = trace.Value;
-                TextWriterColor.Write(LanguageTools.GetLocalized("NKS_DIAG_TRACEINFO") + "\n", true, ThemeColorType.ListTitle, threadAddress);
-                foreach (string threadTraceStr in threadTrace)
-                    TextWriterColor.Write(threadTraceStr);
-                TextWriterRaw.Write();
-            }
-            return 0;
-        }
-
     }
 }

@@ -18,15 +18,20 @@
 //
 
 using Nitrocid.Base.Kernel;
+using Nitrocid.Base.Languages;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Base.Arguments.CommandLineArguments
 {
-    class MaintenanceArgument : ArgumentExecutor, IArgument
+    class MaintenanceArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "maintenance";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_MAINTENANCE_DESC");
 
         public override void Execute(ArgumentParameters parameters) =>
             KernelEntry.Maintenance = true;
-
     }
 }

@@ -19,14 +19,20 @@
 
 using Aptivestigate.Logging;
 using Aptivestigate.Serilog;
+using Nitrocid.Base.Languages;
 using Serilog;
 using Terminaux.Base;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Base.Arguments.CommandLineArguments
 {
-    class TerminalDebugArgument : ArgumentExecutor, IArgument
+    class TerminalDebugArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "terminaldebug";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_TERMINALDEBUG_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {

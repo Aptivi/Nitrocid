@@ -22,6 +22,7 @@ using System.Linq;
 using System.Reflection;
 using Nitrocid.Base.Kernel.Extensions;
 using Nitrocid.Base.Languages;
+using Terminaux.Base;
 using Terminaux.Shell.Arguments;
 using Terminaux.Shell.Commands;
 using Terminaux.Shell.Shells;
@@ -86,24 +87,15 @@ namespace Nitrocid.Base.Shell.Shells.Debug.Commands
                 KeyColor = ThemeColorsTools.GetColor(ThemeColorType.ListEntry),
                 ValueColor = ThemeColorsTools.GetColor(ThemeColorType.ListValue),
             };
-            TextWriterRaw.WriteRaw(listing.Render());
+            if (ConsoleWrapper.IsDumb)
+            {
+                foreach (var parameter in list)
+                    TextWriterColor.Write($"  - [{parameter.ParameterType.FullName ?? LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSADDONFUNCPARAMS_UNKNOWNTYPE")}] {parameter.Name ?? LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSADDONFUNCPARAMS_UNKNOWNPARAM")}");
+            }
+            else
+                TextWriterRaw.WriteRaw(listing.Render());
             return 0;
         }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            string addonName = parameters.ArgumentsList[0];
-            string typeName = parameters.ArgumentsList[1];
-            string functionName = parameters.ArgumentsList[2];
-            TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSADDONFUNCPARAMS_LISTING") + $" {typeName}, {addonName} -> {functionName}");
-
-            // List all the available addons
-            var list = InterAddonTools.GetFunctionParameters(addonName, functionName, typeName) ?? [];
-            foreach (var parameter in list)
-                TextWriterColor.Write($"  - [{parameter.ParameterType.FullName ?? LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSADDONFUNCPARAMS_UNKNOWNTYPE")}] {parameter.Name ?? LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSADDONFUNCPARAMS_UNKNOWNPARAM")}");
-            return 0;
-        }
-
     }
 }
 #endif

@@ -21,6 +21,7 @@
 using System.Linq;
 using Nitrocid.Base.Kernel.Extensions;
 using Nitrocid.Base.Languages;
+using Terminaux.Base;
 using Terminaux.Shell.Arguments;
 using Terminaux.Shell.Commands;
 using Terminaux.Shell.Shells;
@@ -71,23 +72,12 @@ namespace Nitrocid.Base.Shell.Shells.Debug.Commands
 
             // List all the available addons
             var list = InterAddonTools.ListAvailableProperties(addonName, typeName).Keys;
-            ListWriterColor.WriteList(list);
+            if (ConsoleWrapper.IsDumb)
+                ListWriterColor.WriteListPlain(list);
+            else
+                ListWriterColor.WriteList(list);
             return 0;
         }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            string addonName = parameters.ArgumentsList[0];
-            string typeName = parameters.ArgumentsList[1];
-            TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSPROPERTIES_TITLE") + $" {addonName}, {typeName}");
-
-            // List all the available addons
-            var list = InterAddonTools.ListAvailableProperties(addonName, typeName);
-            foreach (var property in list)
-                TextWriterColor.Write($"  - {property.Key}");
-            return 0;
-        }
-
     }
 }
 #endif

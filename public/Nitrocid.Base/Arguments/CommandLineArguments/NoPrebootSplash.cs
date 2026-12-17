@@ -18,12 +18,18 @@
 //
 
 using Nitrocid.Base.Kernel;
+using Nitrocid.Base.Languages;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Base.Arguments.CommandLineArguments
 {
-    class NoPrebootSplashArgument : ArgumentExecutor, IArgument
+    class NoPrebootSplashArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "noprebootsplash";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_NOPREBOOTSPLASH_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {

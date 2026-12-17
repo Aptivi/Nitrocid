@@ -18,13 +18,15 @@
 //
 
 #if NKS_EXTENSIONS
+using System.Collections.Generic;
 using System.Linq;
-using Terminaux.Shell.Commands;
-using Terminaux.Writer.ConsoleWriters;
-using Terminaux.Themes.Colors;
-using Nitrocid.Base.Languages;
 using Nitrocid.Base.Kernel.Extensions;
+using Nitrocid.Base.Languages;
+using Terminaux.Base;
+using Terminaux.Shell.Commands;
 using Terminaux.Shell.Shells;
+using Terminaux.Themes.Colors;
+using Terminaux.Writer.ConsoleWriters;
 
 namespace Nitrocid.Base.Shell.Shells.Debug.Commands
 {
@@ -51,21 +53,12 @@ namespace Nitrocid.Base.Shell.Shells.Debug.Commands
 
             // List all the available addons
             var addonNames = AddonTools.ListAddons().Select((addon) => addon.AddonName);
-            ListWriterColor.WriteList(addonNames);
+            if (ConsoleWrapper.IsDumb)
+                ListWriterColor.WriteListPlain(addonNames);
+            else
+                ListWriterColor.WriteList(addonNames);
             return 0;
         }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSADDONS_TITLE"));
-
-            // List all the available addons
-            var addonNames = AddonTools.ListAddons().Select((addon) => addon.AddonName);
-            foreach (string addonName in addonNames)
-                TextWriterColor.Write($"  - {addonName}");
-            return 0;
-        }
-
     }
 }
 #endif

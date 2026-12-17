@@ -23,19 +23,27 @@ using Terminaux.Shell.Arguments.Base.Help;
 using Terminaux.Writer.ConsoleWriters;
 using Nitrocid.Base.Languages;
 using Nitrocid.Base.Kernel.Power;
+using System.Collections.Generic;
 
 namespace Nitrocid.Base.Arguments.CommandLineArguments
 {
-    class HelpArgument : ArgumentExecutor, IArgument
+    class HelpArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "help";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_SHELL_SHELLS_COMMAND_HELP_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {
+            List<BaseArgument> arguments = [.. KernelArguments.AvailableCMDLineArgs];
+            foreach (var argument in KernelArguments.OutArgs)
+                arguments.Add(argument);
             TextWriterColor.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_HELP_LISTING"), true, ThemeColorType.ListTitle);
-            ArgumentHelpPrint.ShowArgsHelp(KernelArguments.AvailableCMDLineArgs);
+            ArgumentHelpPrint.ShowArgsHelp([.. arguments]);
             PowerManager.hardShutdown = true;
             PowerManager.KernelShutdown = true;
         }
-
     }
 }

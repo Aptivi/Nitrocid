@@ -20,6 +20,7 @@
 using System;
 using Nitrocid.Base.Languages;
 using Nitrocid.Base.Misc.Reflection;
+using Terminaux.Base;
 using Terminaux.Shell.Arguments;
 using Terminaux.Shell.Commands;
 using Terminaux.Shell.Shells;
@@ -69,7 +70,10 @@ namespace Nitrocid.Base.Shell.Shells.Debug.Commands
                     {
                         // Write the field names and their values
                         SeparatorWriterColor.WriteSeparatorColor(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSFIELDS_TITLE") + $" {type.Name}", ThemeColorsTools.GetColor(ThemeColorType.ListTitle));
-                        ListWriterColor.WriteList(fields);
+                        if (ConsoleWrapper.IsDumb)
+                            ListWriterColor.WriteListPlain(fields);
+                        else
+                            ListWriterColor.WriteList(fields);
                     }
                 }
                 catch (Exception ex)
@@ -80,31 +84,5 @@ namespace Nitrocid.Base.Shell.Shells.Debug.Commands
             }
             return 0;
         }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            // List all available fields on all the kernel types
-            foreach (var type in ReflectionCommon.KernelTypes)
-            {
-                try
-                {
-                    var fields = FieldManager.GetFields(type);
-                    if (fields.Count > 0)
-                    {
-                        // Write the field names and their values
-                        TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSFIELDS_TITLE") + $" {type.Name}");
-                        foreach (var field in fields)
-                            TextWriterColor.Write($"  - {field.Key} [{field.Value}]");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    if (!parameters.ContainsSwitch("-suppress"))
-                        TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_GETFIELDVALUE_FAILED") + $" {type.Name}: {ex.Message}", ThemeColorType.Error);
-                }
-            }
-            return 0;
-        }
-
     }
 }

@@ -19,14 +19,21 @@
 
 using Aptivestigate.Logging;
 using Aptivestigate.Serilog;
+using Nitrocid.Base.Languages;
 using Serilog;
 using Terminaux.Base;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Rkm.Arguments
 {
-    internal class VerboseArgument : ArgumentExecutor, IArgument
+    internal class VerboseArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "verbose";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_RKM_ARGUMENTS_VERBOSE_DESC");
+
         public override void Execute(ArgumentParameters parameters)
         {
             ConsoleLogger.AbstractLogger = new SerilogLogger(new LoggerConfiguration().MinimumLevel.Debug().WriteTo.File(LogTools.GenerateLogFilePath(out _)));

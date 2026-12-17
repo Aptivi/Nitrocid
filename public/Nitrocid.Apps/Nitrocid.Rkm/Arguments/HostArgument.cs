@@ -17,12 +17,30 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 
+using Nitrocid.Base.Languages;
+using Terminaux.Shell.Arguments;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Rkm.Arguments
 {
-    internal class HostArgument : ArgumentExecutor, IArgument
+    internal class HostArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "host";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_RKM_ARGUMENTS_HOST_DESC");
+
+        public override CommandArgumentInfo[] ArgArgumentInfo =>
+            [
+                new([
+                        new CommandArgumentPart(true, "host", new()
+                        {
+                            ArgumentDescription = LanguageTools.GetLocalized("NKS_RKM_ARGUMENTS_HOST_HOST_DESC")
+                        })
+                    ])
+            ];
+
         public override void Execute(ArgumentParameters parameters)
         {
             EntryPoint.hostName = parameters.ArgumentsText;

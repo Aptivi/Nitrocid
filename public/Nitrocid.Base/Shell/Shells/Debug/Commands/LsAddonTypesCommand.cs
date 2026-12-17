@@ -21,6 +21,7 @@
 using System;
 using Nitrocid.Base.Kernel.Extensions;
 using Nitrocid.Base.Languages;
+using Terminaux.Base;
 using Terminaux.Shell.Arguments;
 using Terminaux.Shell.Commands;
 using Terminaux.Shell.Shells;
@@ -73,22 +74,15 @@ namespace Nitrocid.Base.Shell.Shells.Debug.Commands
                 KeyColor = ThemeColorsTools.GetColor(ThemeColorType.ListEntry),
                 ValueColor = ThemeColorsTools.GetColor(ThemeColorType.ListValue),
             };
-            TextWriterRaw.WriteRaw(listing.Render());
+            if (ConsoleWrapper.IsDumb)
+            {
+                foreach (var type in list)
+                    TextWriterColor.Write($"  - {type.FullName ?? LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSADDONFUNCPARAMS_UNKNOWNTYPE")}");
+            }
+            else
+                TextWriterRaw.WriteRaw(listing.Render());
             return 0;
         }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            string addonName = parameters.ArgumentsList[0];
-            TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSADDONTYPES_LISTING") + $" {addonName}");
-
-            // List all the available addons
-            var list = InterAddonTools.ListAvailableTypes(addonName);
-            foreach (var type in list)
-                TextWriterColor.Write($"  - {type.FullName ?? LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSADDONFUNCPARAMS_UNKNOWNTYPE")}");
-            return 0;
-        }
-
     }
 }
 #endif

@@ -18,12 +18,35 @@
 //
 
 using System.Linq;
+using Nitrocid.Base.Languages;
+using Terminaux.Shell.Arguments;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Rkm.Arguments
 {
-    internal class CommandArgument : ArgumentExecutor, IArgument
+    internal class CommandArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "command";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_RKM_ARGUMENTS_COMMAND_DESC");
+
+        public override CommandArgumentInfo[] ArgArgumentInfo =>
+            [
+                new([
+                        new CommandArgumentPart(true, "command", new()
+                        {
+                            ArgumentDescription = LanguageTools.GetLocalized("NKS_RKM_ARGUMENTS_COMMAND_COMMAND_DESC"),
+                            ExactWording = ["shutdown", "reboot", "rebootsafe", "rebootmaintenance", "rebootdebug", "savescr", "exec", "test", "ping", "version", "versioncode", "apiversion", "apiversioncode"]
+                        }),
+                        new CommandArgumentPart(false, "arguments", new()
+                        {
+                            ArgumentDescription = LanguageTools.GetLocalized("NKS_RKM_ARGUMENTS_COMMAND_ARGUMENTS_DESC")
+                        }),
+                    ], false, true)
+            ];
+
         public override void Execute(ArgumentParameters parameters)
         {
             // First word is a command, and the test is a set of arguments

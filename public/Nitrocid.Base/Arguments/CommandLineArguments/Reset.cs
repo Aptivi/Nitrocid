@@ -31,8 +31,13 @@ using Nitrocid.Base.Kernel.Power;
 
 namespace Nitrocid.Base.Arguments.CommandLineArguments
 {
-    class ResetArgument : ArgumentExecutor, IArgument
+    class ResetArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "reset";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_RESET_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {

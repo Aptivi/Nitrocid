@@ -17,6 +17,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 
+using System.Linq;
 using Nitrocid.Base.Arguments;
 using Nitrocid.Base.Languages;
 using Terminaux.Shell.Arguments;
@@ -46,8 +47,8 @@ namespace Nitrocid.Base.Shell.Shells.Admin.Commands
                 [
                     new CommandArgumentPart(false, "argument", new CommandArgumentPartOptions()
                     {
-                        AutoCompleter = (_) => [.. KernelArguments.AvailableCMDLineArgs.Keys],
-                        ArgumentDescription = /* Localizable */ "NKS_SHELL_SHELLS_ADMIN_COMMAND_ARGHELP_ARGUMENT_ARGUMENT_DESC"
+                        AutoCompleter = (_) => [.. KernelArguments.AvailableCMDLineArgs.Select((arg) => arg.Argument)],
+                        ArgumentDescription = LanguageTools.GetLocalized("NKS_SHELL_SHELLS_ADMIN_COMMAND_ARGHELP_ARGUMENT_ARGUMENT_DESC")
                     })
                 ])
             ];

@@ -20,6 +20,7 @@
 using System;
 using Nitrocid.Base.Languages;
 using Nitrocid.Base.Misc.Reflection;
+using Terminaux.Base;
 using Terminaux.Shell.Arguments;
 using Terminaux.Shell.Commands;
 using Terminaux.Shell.Shells;
@@ -69,7 +70,10 @@ namespace Nitrocid.Base.Shell.Shells.Debug.Commands
                     {
                         // Write the property names and their values
                         SeparatorWriterColor.WriteSeparatorColor(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSPROPERTIES_TITLE") + $" {type.Name}", ThemeColorsTools.GetColor(ThemeColorType.ListTitle));
-                        ListWriterColor.WriteList(properties);
+                        if (ConsoleWrapper.IsDumb)
+                            ListWriterColor.WriteListPlain(properties);
+                        else
+                            ListWriterColor.WriteList(properties);
                     }
                 }
                 catch (Exception ex)
@@ -80,31 +84,5 @@ namespace Nitrocid.Base.Shell.Shells.Debug.Commands
             }
             return 0;
         }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            // List all available properties on all the kernel types
-            foreach (var type in ReflectionCommon.KernelTypes)
-            {
-                try
-                {
-                    var properties = PropertyManager.GetProperties(type);
-                    if (properties.Count > 0)
-                    {
-                        // Write the property names and their values
-                        TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSPROPERTIES_TITLE") + $" {type.Name}", true);
-                        foreach (var property in properties)
-                            TextWriterColor.Write($"  - {property.Key} [{property.Value}]");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    if (!parameters.ContainsSwitch("-suppress"))
-                        TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_GETPROPERTYVALUE_FAILED") + $" {type.Name}: {ex.Message}", ThemeColorType.Error);
-                }
-            }
-            return 0;
-        }
-
     }
 }
