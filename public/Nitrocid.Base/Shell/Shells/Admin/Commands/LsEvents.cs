@@ -22,6 +22,7 @@ using Terminaux.Shell.Commands;
 using Nitrocid.Base.Kernel.Events;
 using Terminaux.Shell.Shells;
 using Nitrocid.Base.Languages;
+using Terminaux.Base;
 
 namespace Nitrocid.Base.Shell.Shells.Admin.Commands
 {
@@ -45,17 +46,11 @@ namespace Nitrocid.Base.Shell.Shells.Admin.Commands
         public override int Execute(IShell? shell, CommandParameters parameters, ref string variableValue)
         {
             var events = EventsManager.ListAllFiredEvents();
-            ListWriterColor.WriteList(events);
+            if (ConsoleWrapper.IsDumb)
+                ListWriterColor.WriteListPlain(events);
+            else
+                ListWriterColor.WriteList(events);
             return 0;
         }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            var events = EventsManager.ListAllFiredEvents();
-            foreach (string @event in events.Keys)
-                TextWriterColor.Write(@event);
-            return 0;
-        }
-
     }
 }

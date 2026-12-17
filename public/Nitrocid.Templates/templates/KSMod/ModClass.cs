@@ -9,7 +9,7 @@ namespace KSMod
 
         public string Version => "1.0.0";
 
-        public Version MinimumSupportedApiVersion => new(4, 1, 30, 0);
+        public Version MinimumSupportedApiVersion => new(4, 1, 30, 1);
 
         public ModLoadPriority LoadPriority => ModLoadPriority.Optional;
 

@@ -21,11 +21,17 @@ using Terminaux.Writer.ConsoleWriters;
 using Terminaux.Shell.Arguments.Base;
 using Nitrocid.Base.Kernel.Power;
 using Nitrocid.Base.Kernel;
+using Nitrocid.Base.Languages;
 
 namespace Nitrocid.Base.Arguments.CommandLineArguments
 {
-    class VersionArgument : ArgumentExecutor, IArgument
+    class VersionArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "version";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_VERSION_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {
@@ -33,6 +39,5 @@ namespace Nitrocid.Base.Arguments.CommandLineArguments
             PowerManager.hardShutdown = true;
             PowerManager.KernelShutdown = true;
         }
-
     }
 }

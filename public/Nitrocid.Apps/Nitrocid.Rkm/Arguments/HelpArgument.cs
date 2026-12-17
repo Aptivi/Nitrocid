@@ -18,13 +18,31 @@
 //
 
 using System;
+using Nitrocid.Base.Languages;
+using Terminaux.Shell.Arguments;
 using Terminaux.Shell.Arguments.Base;
 using Terminaux.Shell.Arguments.Base.Help;
 
 namespace Nitrocid.Rkm.Arguments
 {
-    internal class HelpArgument : ArgumentExecutor, IArgument
+    internal class HelpArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "help";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_RKM_ARGUMENTS_HELP_DESC");
+
+        public override CommandArgumentInfo[] ArgArgumentInfo =>
+            [
+                new([
+                        new CommandArgumentPart(false, "argument", new()
+                        {
+                            ArgumentDescription = LanguageTools.GetLocalized("NKS_RKM_ARGUMENTS_HELP_ARGUMENT_DESC")
+                        })
+                    ])
+            ];
+
         public override void Execute(ArgumentParameters parameters)
         {
             if (parameters.ArgumentsList.Length == 0)
