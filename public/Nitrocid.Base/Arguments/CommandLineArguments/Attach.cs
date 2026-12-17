@@ -24,8 +24,13 @@ using Nitrocid.Base.Languages;
 
 namespace Nitrocid.Base.Arguments.CommandLineArguments
 {
-    class AttachArgument : ArgumentExecutor, IArgument
+    class AttachArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "attach";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_ATTACH_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {
@@ -36,6 +41,5 @@ namespace Nitrocid.Base.Arguments.CommandLineArguments
 
         public override void HelpHelper() =>
             TextWriterColor.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_DEBUG_HELPER"));
-
     }
 }

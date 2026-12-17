@@ -22,11 +22,17 @@ using System;
 using Nitrocid.Base.Kernel.Debugging;
 using Nitrocid.Base.Kernel;
 using SpecProbe.Software.Platform;
+using Nitrocid.Base.Languages;
 
 namespace Nitrocid.Base.Arguments.CommandLineArguments
 {
-    class DebugArgument : ArgumentExecutor, IArgument
+    class DebugArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "debug";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_DEBUG_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {
