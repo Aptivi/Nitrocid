@@ -42,8 +42,8 @@ jobs:
         run: |
           mv debian ..
           mv .github ..
-          tar cfv ../nitrocid-32_5.0.32.0-1.0.0.0.orig.tar .
-          xz ../nitrocid-32_5.0.32.0-1.0.0.0.orig.tar
+          tar cfv ../nitrocid-32_5.0.32.1-1.0.0.0.orig.tar .
+          xz ../nitrocid-32_5.0.32.1-1.0.0.0.orig.tar
           mv ../debian .
 
       - name: Build package

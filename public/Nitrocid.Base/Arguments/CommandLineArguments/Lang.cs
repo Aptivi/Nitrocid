@@ -18,15 +18,28 @@
 //
 
 using Nitrocid.Base.Languages;
+using Terminaux.Shell.Arguments;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Base.Arguments.CommandLineArguments
 {
-    class LangArgument : ArgumentExecutor, IArgument
+    class LangArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "lang";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_LANG_DESC");
+
+        public override CommandArgumentInfo[] ArgArgumentInfo =>
+            [
+                new(
+                [
+                    new CommandArgumentPart(true, "lang")
+                ])
+            ];
 
         public override void Execute(ArgumentParameters parameters) =>
             LanguageManager.SetLangDry(parameters.ArgumentsList[0]);
-
     }
 }

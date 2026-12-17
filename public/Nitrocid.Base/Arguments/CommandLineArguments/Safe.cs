@@ -18,15 +18,20 @@
 //
 
 using Nitrocid.Base.Kernel;
+using Nitrocid.Base.Languages;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Base.Arguments.CommandLineArguments
 {
-    class SafeArgument : ArgumentExecutor, IArgument
+    class SafeArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "safe";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_SAFE_DESC");
 
         public override void Execute(ArgumentParameters parameters) =>
             KernelEntry.SafeMode = true;
-
     }
 }

@@ -22,6 +22,7 @@ using Nitrocid.Extras.Notes.Management;
 using Terminaux.Shell.Commands;
 using Terminaux.Shell.Shells;
 using Nitrocid.Base.Languages;
+using Terminaux.Base;
 
 namespace Nitrocid.Extras.Notes.Commands
 {
@@ -35,20 +36,11 @@ namespace Nitrocid.Extras.Notes.Commands
 
         public override int Execute(IShell? shell, CommandParameters parameters, ref string variableValue)
         {
-            ListWriterColor.WriteList(NoteManagement.notes);
+            if (ConsoleWrapper.IsDumb)
+                ListWriterColor.WriteListPlain(NoteManagement.notes);
+            else
+                ListWriterColor.WriteList(NoteManagement.notes);
             return 0;
         }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            for (int i = 0; i < NoteManagement.notes.Count; i++)
-            {
-                string note = NoteManagement.notes[i];
-                TextWriterColor.Write($"[{i + 1}] {note}");
-            }
-
-            return 0;
-        }
-
     }
 }

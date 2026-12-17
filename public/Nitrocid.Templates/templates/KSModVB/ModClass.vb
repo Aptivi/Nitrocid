@@ -17,7 +17,7 @@ Namespace KSModVB
 
         Public ReadOnly Property MinimumSupportedApiVersion As Version Implements IMod.MinimumSupportedApiVersion
             Get
-                Return New Version(5, 0, 32, 0)
+                Return New Version(5, 0, 32, 1)
             End Get
         End Property
 
