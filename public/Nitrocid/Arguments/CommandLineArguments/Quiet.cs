@@ -18,15 +18,20 @@
 //
 
 using Nitrocid.Kernel;
+using Nitrocid.Languages;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Arguments.CommandLineArguments
 {
-    class QuietArgument : ArgumentExecutor, IArgument
+    class QuietArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "quiet";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_QUIET_DESC");
 
         public override void Execute(ArgumentParameters parameters) =>
             KernelEntry.QuietKernel = true;
-
     }
 }

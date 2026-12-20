@@ -17,25 +17,33 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 
-using Nitrocid.Languages;
+using System.Collections.Generic;
 using Nitrocid.Kernel.Power;
+using Nitrocid.Languages;
 using Terminaux.Shell.Arguments.Base;
-using Nitrocid.ConsoleBase.Writers;
-using Nitrocid.ConsoleBase.Colors;
 using Terminaux.Shell.Arguments.Base.Help;
+using Terminaux.Themes.Colors;
+using Terminaux.Writer.ConsoleWriters;
 
 namespace Nitrocid.Arguments.CommandLineArguments
 {
-    class HelpArgument : ArgumentExecutor, IArgument
+    class HelpArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "help";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_SHELL_SHELLS_COMMAND_HELP_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {
-            TextWriters.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_HELP_LISTING"), true, KernelColorType.ListTitle);
-            ArgumentHelpPrint.ShowArgsHelp(KernelArguments.AvailableCMDLineArgs);
+            List<BaseArgument> arguments = [.. KernelArguments.AvailableCMDLineArgs];
+            foreach (var argument in KernelArguments.OutArgs)
+                arguments.Add(argument);
+            TextWriterColor.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_HELP_LISTING"), true, ThemeColorType.ListTitle);
+            ArgumentHelpPrint.ShowArgsHelp([.. arguments]);
             PowerManager.hardShutdown = true;
             PowerManager.KernelShutdown = true;
         }
-
     }
 }

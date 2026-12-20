@@ -25,10 +25,13 @@ using Nitrocid.Kernel;
 using Nitrocid.Kernel.Exceptions;
 using Nitrocid.Kernel.Threading;
 using Nitrocid.Languages;
+using SpecProbe.Software.Platform;
+using Terminaux.Base;
 using Terminaux.Shell.Arguments;
 using Terminaux.Shell.Commands;
 using Terminaux.Shell.Shells;
 using Terminaux.Shell.Switches;
+using Terminaux.Themes.Colors;
 using Terminaux.Writer.ConsoleWriters;
 
 namespace Nitrocid.Extras.Diagnostics.Commands
@@ -53,9 +56,9 @@ namespace Nitrocid.Extras.Diagnostics.Commands
         public override int Execute(IShell? shell, CommandParameters parameters, ref string variableValue)
         {
             // Check to see if we're running on Windows 8.1 or later
-            if (KernelPlatform.IsOnWindows() && !OperatingSystem.IsWindowsVersionAtLeast(6, 3))
+            if (PlatformHelper.IsOnWindows() && !OperatingSystem.IsWindowsVersionAtLeast(6, 3))
             {
-                TextWriters.Write(LanguageTools.GetLocalized("NKS_DIAG_W8LOWER"), true, KernelColorType.Error);
+                TextWriterColor.Write(LanguageTools.GetLocalized("NKS_DIAG_W8LOWER"), true, ThemeColorType.Error);
                 return KernelExceptionTools.GetErrorCode(KernelExceptionType.Debug);
             }
 
@@ -65,34 +68,13 @@ namespace Nitrocid.Extras.Diagnostics.Commands
             {
                 string threadAddress = trace.Key;
                 string[] threadTrace = trace.Value;
-                TextWriters.Write(LanguageTools.GetLocalized("NKS_DIAG_TRACEINFO") + "\n", true, KernelColorType.ListTitle, threadAddress);
-                TextWriters.WriteList(threadTrace);
+                TextWriterColor.Write(LanguageTools.GetLocalized("NKS_DIAG_TRACEINFO") + "\n", true, ThemeColorType.ListTitle, threadAddress);
+                if (ConsoleWrapper.IsDumb)
+                    ListWriterColor.WriteListPlain(threadTrace);
+                else
+                    ListWriterColor.WriteList(threadTrace);
             }
             return 0;
         }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            // Check to see if we're running on Windows 8.1 or later
-            if (KernelPlatform.IsOnWindows() && !OperatingSystem.IsWindowsVersionAtLeast(6, 3))
-            {
-                TextWriters.Write(LanguageTools.GetLocalized("NKS_DIAG_W8LOWER"), true, KernelColorType.Error);
-                return KernelExceptionTools.GetErrorCode(KernelExceptionType.Debug);
-            }
-
-            // Print the list in a dumb-friendly way
-            Dictionary<string, string[]> result = ThreadManager.GetThreadBacktraces();
-            foreach (var trace in result)
-            {
-                string threadAddress = trace.Key;
-                string[] threadTrace = trace.Value;
-                TextWriters.Write(LanguageTools.GetLocalized("NKS_DIAG_TRACEINFO") + "\n", true, KernelColorType.ListTitle, threadAddress);
-                foreach (string threadTraceStr in threadTrace)
-                    TextWriterColor.Write(threadTraceStr);
-                TextWriterRaw.Write();
-            }
-            return 0;
-        }
-
     }
 }

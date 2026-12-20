@@ -20,12 +20,18 @@
 using Nitrocid.Kernel.Debugging.Testing;
 using Nitrocid.Kernel.Power;
 using Nitrocid.Kernel.Starting;
+using Nitrocid.Languages;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Arguments.CommandLineArguments
 {
-    class TestInteractiveArgument : ArgumentExecutor, IArgument
+    class TestInteractiveArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "testInteractive";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_TESTINTERACTIVE_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {
@@ -34,6 +40,5 @@ namespace Nitrocid.Arguments.CommandLineArguments
             KernelStageTools.StageTimer.Start();
             PowerManager.KernelShutdown = true;
         }
-
     }
 }

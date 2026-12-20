@@ -17,15 +17,22 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 
-using Nitrocid.Kernel;
-using Nitrocid.Kernel.Debugging;
 using Terminaux.Shell.Arguments.Base;
 using System;
+using Nitrocid.Kernel.Debugging;
+using Nitrocid.Kernel;
+using SpecProbe.Software.Platform;
+using Nitrocid.Languages;
 
 namespace Nitrocid.Arguments.CommandLineArguments
 {
-    class DebugArgument : ArgumentExecutor, IArgument
+    class DebugArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "debug";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_DEBUG_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {
@@ -38,7 +45,7 @@ namespace Nitrocid.Arguments.CommandLineArguments
                 "OS: {2}",
                 vars: [KernelMain.VersionFullStr, KernelMain.ApiVersion.ToString(), Environment.OSVersion.ToString()]
             );
-            if (KernelPlatform.IsOnUnixMusl())
+            if (PlatformHelper.IsOnUnixMusl())
                 DebugWriter.WriteDebug(DebugLevel.I, "Running on musl");
         }
     }

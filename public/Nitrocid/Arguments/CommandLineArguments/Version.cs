@@ -17,15 +17,21 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 
-using Nitrocid.Kernel;
-using Nitrocid.Kernel.Power;
 using Terminaux.Writer.ConsoleWriters;
 using Terminaux.Shell.Arguments.Base;
+using Nitrocid.Kernel.Power;
+using Nitrocid.Kernel;
+using Nitrocid.Languages;
 
 namespace Nitrocid.Arguments.CommandLineArguments
 {
-    class VersionArgument : ArgumentExecutor, IArgument
+    class VersionArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "version";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_VERSION_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {
@@ -33,6 +39,5 @@ namespace Nitrocid.Arguments.CommandLineArguments
             PowerManager.hardShutdown = true;
             PowerManager.KernelShutdown = true;
         }
-
     }
 }

@@ -17,11 +17,12 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 
+using Nitrocid.Languages;
+using Terminaux.Base;
 using Terminaux.Shell.Commands;
 using Terminaux.Shell.Shells;
-using Terminaux.Writer.ConsoleWriters;
 using Terminaux.Themes.Colors;
-using Nitrocid.Languages;
+using Terminaux.Writer.ConsoleWriters;
 
 namespace Nitrocid.Shell.Shells.Debug.Commands
 {
@@ -48,20 +49,11 @@ namespace Nitrocid.Shell.Shells.Debug.Commands
 
             // List all the available shells
             var shellNames = ShellManager.AvailableShells.Keys;
-            ListWriterColor.WriteList(shellNames);
+            if (ConsoleWrapper.IsDumb)
+                ListWriterColor.WriteListPlain(shellNames);
+            else
+                ListWriterColor.WriteList(shellNames);
             return 0;
         }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_DEBUG_LSSHELLS_TITLE"));
-
-            // List all the available shells
-            var shellNames = ShellManager.AvailableShells.Keys;
-            foreach (string shellName in shellNames)
-                TextWriterColor.Write($"  - {shellName}");
-            return 0;
-        }
-
     }
 }

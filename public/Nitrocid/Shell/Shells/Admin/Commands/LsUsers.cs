@@ -19,6 +19,7 @@
 
 using Nitrocid.Languages;
 using Nitrocid.Users;
+using Terminaux.Base;
 using Terminaux.Shell.Arguments;
 using Terminaux.Shell.Commands;
 using Terminaux.Shell.Shells;
@@ -42,16 +43,11 @@ namespace Nitrocid.Shell.Shells.Admin.Commands
         public override int Execute(IShell? shell, CommandParameters parameters, ref string variableValue)
         {
             var users = UserManagement.ListAllUsers();
-            ListWriterColor.WriteList(users);
+            if (ConsoleWrapper.IsDumb)
+                ListWriterColor.WriteListPlain(users);
+            else
+                ListWriterColor.WriteList(users);
             variableValue = string.Join('\n', users);
-            return 0;
-        }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            var users = UserManagement.ListAllUsers();
-            foreach (var user in users)
-                TextWriterColor.Write($"  - {user}");
             return 0;
         }
     }

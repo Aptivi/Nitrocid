@@ -92,7 +92,7 @@ namespace Nitrocid.Kernel
                 CrashTools.InstallCrashHandler();
 
                 // Show help / version prior to starting the kernel if help / version is passed
-                ArgumentParse.ParseArguments(Args, KernelArguments.outArgs);
+                ArgumentParse.ParseArguments(Args, KernelArguments.OutArgs);
 
                 // This is a kernel entry point
                 EnvironmentTools.kernelArguments = Args;

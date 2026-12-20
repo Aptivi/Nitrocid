@@ -18,6 +18,7 @@
 //
 
 using Nitrocid.Languages;
+using Terminaux.Base;
 using Terminaux.Shell.Commands;
 using Terminaux.Shell.Shells;
 using Terminaux.Themes.Colors;
@@ -39,19 +40,19 @@ namespace Nitrocid.Shell.Shells.UESH.Commands
 
         public override int Execute(IShell? shell, CommandParameters parameters, ref string variableValue)
         {
-            TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_UESH_USERMANUAL_MAINLINK"));
-            TextWriterColor.Write(MarkupTools.ParseMarkup("    [link=https://aptivi.gitbook.io/aptivi/nitrocid-ks-manual/]Manual page[/]"), true, ThemeColorType.Tip);
-            TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_UESH_USERMANUAL_APILINK"));
-            TextWriterColor.Write(MarkupTools.ParseMarkup("    [link=https://aptivi.github.io/Nitrocid/]API documentation[/]"), true, ThemeColorType.Tip);
-            return 0;
-        }
+            string renderedManualLink =
+                ConsoleWrapper.IsDumb ?
+                MarkupTools.ParseMarkup("    [link=https://aptivi.gitbook.io/aptivi/nitrocid-ks-manual/]Manual page[/]") :
+                "    https://aptivi.gitbook.io/aptivi/nitrocid-ks-manual/";
+            string renderedApiLink =
+                ConsoleWrapper.IsDumb ?
+                MarkupTools.ParseMarkup("    [link=https://aptivi.github.io/Nitrocid/]API documentation[/]") :
+                "    https://aptivi.github.io/Nitrocid";
 
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
             TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_UESH_USERMANUAL_MAINLINK"));
-            TextWriterColor.Write("    https://aptivi.gitbook.io/aptivi/nitrocid-ks-manual/", true, ThemeColorType.Tip);
+            TextWriterColor.Write(renderedManualLink, true, ThemeColorType.Tip);
             TextWriterColor.Write(LanguageTools.GetLocalized("NKS_SHELL_SHELLS_UESH_USERMANUAL_APILINK"));
-            TextWriterColor.Write("    https://aptivi.github.io/Nitrocid", true, ThemeColorType.Tip);
+            TextWriterColor.Write(renderedApiLink, true, ThemeColorType.Tip);
             return 0;
         }
 

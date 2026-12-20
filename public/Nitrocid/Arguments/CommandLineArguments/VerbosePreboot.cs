@@ -18,12 +18,19 @@
 //
 
 using Nitrocid.Kernel;
+using Nitrocid.Languages;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Arguments.CommandLineArguments
 {
-    class VerbosePrebootArgument : ArgumentExecutor, IArgument
+    class VerbosePrebootArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "verbosepreboot";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_VERBOSEPREBOOT_DESC");
+
         public override void Execute(ArgumentParameters parameters) =>
             KernelEntry.TalkativePreboot = true;
     }

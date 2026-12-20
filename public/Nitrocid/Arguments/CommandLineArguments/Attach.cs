@@ -17,15 +17,20 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 
-using Terminaux.Writer.ConsoleWriters;
 using Terminaux.Shell.Arguments.Base;
-using Nitrocid.Languages;
+using Terminaux.Writer.ConsoleWriters;
 using System.Diagnostics;
+using Nitrocid.Languages;
 
 namespace Nitrocid.Arguments.CommandLineArguments
 {
-    class AttachArgument : ArgumentExecutor, IArgument
+    class AttachArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "attach";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_ATTACH_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {
@@ -36,6 +41,5 @@ namespace Nitrocid.Arguments.CommandLineArguments
 
         public override void HelpHelper() =>
             TextWriterColor.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_DEBUG_HELPER"));
-
     }
 }

@@ -40,8 +40,8 @@
   <!-- Extras.Contacts addon Platform Information End -->
 
   <ItemGroup>
-    <PackageReference Include="VisualCard" Version="4.1.2.5" />
-    <PackageReference Include="VisualCard.Extras" Version="4.1.2.5" />
+    <PackageReference Include="VisualCard" Version="4.1.2.6" />
+    <PackageReference Include="VisualCard.Extras" Version="4.1.2.6" />
   </ItemGroup>
 
 </Project>

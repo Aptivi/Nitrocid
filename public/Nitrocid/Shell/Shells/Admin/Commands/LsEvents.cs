@@ -17,11 +17,12 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 
-using Terminaux.Writer.ConsoleWriters;
-using Terminaux.Shell.Commands;
 using Nitrocid.Kernel.Events;
-using Terminaux.Shell.Shells;
 using Nitrocid.Languages;
+using Terminaux.Base;
+using Terminaux.Shell.Commands;
+using Terminaux.Shell.Shells;
+using Terminaux.Writer.ConsoleWriters;
 
 namespace Nitrocid.Shell.Shells.Admin.Commands
 {
@@ -45,17 +46,11 @@ namespace Nitrocid.Shell.Shells.Admin.Commands
         public override int Execute(IShell? shell, CommandParameters parameters, ref string variableValue)
         {
             var events = EventsManager.ListAllFiredEvents();
-            ListWriterColor.WriteList(events);
+            if (ConsoleWrapper.IsDumb)
+                ListWriterColor.WriteListPlain(events);
+            else
+                ListWriterColor.WriteList(events);
             return 0;
         }
-
-        public override int ExecuteDumb(IShell? shell, CommandParameters parameters, ref string variableValue)
-        {
-            var events = EventsManager.ListAllFiredEvents();
-            foreach (string @event in events.Keys)
-                TextWriterColor.Write(@event);
-            return 0;
-        }
-
     }
 }

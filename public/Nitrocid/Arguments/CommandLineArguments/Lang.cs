@@ -17,27 +17,29 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 
-using Nitrocid.Files;
-using Nitrocid.Files.Paths;
-using Nitrocid.Kernel.Extensions;
 using Nitrocid.Languages;
+using Terminaux.Shell.Arguments;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Arguments.CommandLineArguments
 {
-    class LangArgument : ArgumentExecutor, IArgument
+    class LangArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "lang";
 
-        public override void Execute(ArgumentParameters parameters)
-        {
-            string langPacksAddonPath = PathsManagement.AddonsEssentialsPath + "/LanguagePacks";
-            if (FilesystemTools.FolderExists(langPacksAddonPath))
-            {
-                AddonTools.ProcessAddon(langPacksAddonPath);
-                LanguageManager.SetLangDry(parameters.ArgumentsList[0]);
-                AddonTools.probedAddons.Clear();
-            }
-        }
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_LANG_DESC");
 
+        public override CommandArgumentInfo[] ArgArgumentInfo =>
+            [
+                new(
+                [
+                    new CommandArgumentPart(true, "lang")
+                ])
+            ];
+
+        public override void Execute(ArgumentParameters parameters) =>
+            LanguageManager.SetLangDry(parameters.ArgumentsList[0]);
     }
 }

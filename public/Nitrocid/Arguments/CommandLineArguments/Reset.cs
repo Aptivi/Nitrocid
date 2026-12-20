@@ -19,20 +19,25 @@
 
 using System.IO;
 using System;
-using Nitrocid.ConsoleBase.Writers;
-using Nitrocid.Languages;
+using Terminaux.Writer.ConsoleWriters;
 using Terminaux.Inputs.Styles.Choice;
-using Nitrocid.Files.Paths;
-using Nitrocid.ConsoleBase.Colors;
-using Nitrocid.Kernel.Power;
-using Nitrocid.Kernel.Debugging;
-using Nitrocid.Files;
 using Terminaux.Shell.Arguments.Base;
+using Terminaux.Themes.Colors;
+using Nitrocid.Files;
+using Nitrocid.Kernel.Debugging;
+using Nitrocid.Languages;
+using Nitrocid.Files.Paths;
+using Nitrocid.Kernel.Power;
 
 namespace Nitrocid.Arguments.CommandLineArguments
 {
-    class ResetArgument : ArgumentExecutor, IArgument
+    class ResetArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "reset";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_RESET_DESC");
 
         public override void Execute(ArgumentParameters parameters)
         {
@@ -69,7 +74,7 @@ namespace Nitrocid.Arguments.CommandLineArguments
                 }
                 catch (Exception ex)
                 {
-                    TextWriters.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_RESET_WIPEFAILED") + $" {PathName}: {ex.Message}", true, KernelColorType.Error);
+                    TextWriterColor.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_RESET_WIPEFAILED") + $" {PathName}: {ex.Message}", true, ThemeColorType.Error);
                 }
             }
 
@@ -84,7 +89,7 @@ namespace Nitrocid.Arguments.CommandLineArguments
                 }
                 catch (Exception ex)
                 {
-                    TextWriters.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_RESET_WIPEDUMPFAILED") + $" {dump}: {ex.Message}", true, KernelColorType.Error);
+                    TextWriterColor.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_RESET_WIPEDUMPFAILED") + $" {dump}: {ex.Message}", true, ThemeColorType.Error);
                 }
             }
 
@@ -95,15 +100,15 @@ namespace Nitrocid.Arguments.CommandLineArguments
             }
             catch (Exception ex)
             {
-                TextWriters.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_RESET_WIPEDEBUGFAILED") + $": {ex.Message}", true, KernelColorType.Error);
+                TextWriterColor.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_RESET_WIPEDEBUGFAILED") + $": {ex.Message}", true, ThemeColorType.Error);
             }
 
             // Inform user that the wipe was not complete if there are files.
             string[] files = FilesystemTools.GetFilesystemEntries(PathsManagement.AppDataPath);
             if (files.Length > 0)
             {
-                TextWriters.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_RESET_LEFTOVERSLISTING"), true, KernelColorType.Warning);
-                TextWriters.WriteList(files);
+                TextWriterColor.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_RESET_LEFTOVERSLISTING"), true, ThemeColorType.Warning);
+                ListWriterColor.WriteList(files);
                 string answer = ChoiceStyle.PromptChoice(LanguageTools.GetLocalized("NKS_ARGUMENTS_RESET_LEFTOVERSPROMPT"), [("y", "Yes"), ("n", "No")]);
                 if (answer == "y")
                 {
@@ -115,7 +120,7 @@ namespace Nitrocid.Arguments.CommandLineArguments
                         }
                         catch (Exception ex)
                         {
-                            TextWriters.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_RESET_WIPEMISCFAILED") + $" {file}: {ex.Message}", true, KernelColorType.Error);
+                            TextWriterColor.Write(LanguageTools.GetLocalized("NKS_ARGUMENTS_RESET_WIPEMISCFAILED") + $" {file}: {ex.Message}", true, ThemeColorType.Error);
                         }
                     }
                 }

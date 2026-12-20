@@ -18,15 +18,20 @@
 //
 
 using Nitrocid.Kernel;
+using Nitrocid.Languages;
 using Terminaux.Shell.Arguments.Base;
 
 namespace Nitrocid.Arguments.CommandLineArguments
 {
-    class NoAltBufferArgument : ArgumentExecutor, IArgument
+    class NoAltBufferArgument : BaseArgument, IArgument
     {
+        public override string Argument =>
+            "noaltbuffer";
+
+        public override string HelpDefinition =>
+            LanguageTools.GetLocalized("NKS_ARGUMENTS_ARGUMENT_NOALTBUFFER_DESC");
 
         public override void Execute(ArgumentParameters parameters) =>
             KernelEntry.UseAltBuffer = false;
-
     }
 }
